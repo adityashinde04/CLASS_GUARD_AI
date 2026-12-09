@@ -1,0 +1,20 @@
+
+app:
+  name: "AI Phone Detection System"
+  version: "1.0.0"
+  debug: false
+
+model:
+  path: "models/v1/best.pt"
+  confidence: 0.25
+  image_size: 640
+
+database:
+  type: "sqlite"
+  path: "outputs/detections.db"
+  url: ""
+
+paths:
+  outputs: "outputs"
+  annotated: "outputs/annotated"
+  reports: "outputs/reports"

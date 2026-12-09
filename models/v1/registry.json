@@ -1,0 +1,21 @@
+{
+    "active": "v1",
+    "models": {
+        "v1": {
+            "path": "models/v1/best.pt",
+            "onnx": "models/v1/best.onnx",
+            "imgsz": 640,
+            "classes": [
+                "phone"
+            ],
+            "conf_default": 0.35,
+            "iou_default": 0.5,
+            "metrics": {
+                "map50": 0.7325991444585561,
+                "precision": 0.8616727235022921,
+                "recall": 0.6488941208652692
+            },
+            "trained_on": "2026-11-19"
+        }
+    }
+}

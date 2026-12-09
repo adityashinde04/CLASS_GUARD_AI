@@ -1,0 +1,35 @@
+
+{
+  "brand_name": "Phone Detection AI",
+  "brand_short_name": "PDAI",
+  "tagline": "Smart AI-Powered Mobile Phone Detection",
+  "logo": "assets/logo.png",
+  "favicon": "📱",
+
+  "primary": "#2563EB",
+  "primary_hover": "#1D4ED8",
+  "secondary": "#7C3AED",
+  "success": "#16A34A",
+  "warning": "#F59E0B",
+  "danger": "#DC2626",
+
+  "background": "#0B1120",
+  "surface": "#111827",
+  "surface_secondary": "#1E293B",
+  "text": "#F8FAFC",
+  "text_secondary": "#94A3B8",
+  "border": "#334155",
+
+  "design": {
+    "style": "modern-dark",
+    "theme_mode": "dark",
+    "rounded_corners": true,
+    "glass_effect": false,
+    "animations": true
+  },
+
+  "footer": {
+    "text": "AI-Based Phone Detection System",
+    "copyright": "© 2026 Phone Detection AI"
+  }
+}

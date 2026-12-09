@@ -1,0 +1,10 @@
+# YOLO dataset configuration for phone detection.
+# Update `path` to point at your dataset directory before training.
+
+path: ../datasets/phone-detection
+
+train: images/train
+val: images/val
+
+names:
+  0: phone

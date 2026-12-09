@@ -1,0 +1,221 @@
+
+{
+  "registry_name": "Phone Detection AI Component Registry",
+  "version": "1.0.0",
+  "description": "Central registry for all reusable UI components.",
+  "framework": "Streamlit",
+
+  "theme": {
+    "tokens_file": "theme/tokens.json",
+    "brand_file": "theme/brand.json",
+    "default_mode": "dark",
+    "supported_modes": [
+      "light",
+      "dark"
+    ]
+  },
+
+  "components": {
+    "app_header": {
+      "name": "Application Header",
+      "type": "layout",
+      "location": "src/ui.py",
+      "description": "Displays application logo, title and tagline.",
+      "properties": {
+        "show_logo": true,
+        "show_title": true,
+        "show_tagline": true
+      }
+    },
+
+    "sidebar": {
+      "name": "Navigation Sidebar",
+      "type": "navigation",
+      "location": "app.py",
+      "description": "Navigation between application modules.",
+      "items": [
+        {
+          "label": "Home",
+          "page": "app.py",
+          "icon": "🏠"
+        },
+        {
+          "label": "Image Detection",
+          "page": "pages/1_Image.py",
+          "icon": "🖼️"
+        },
+        {
+          "label": "Video Detection",
+          "page": "pages/2_Video.py",
+          "icon": "🎥"
+        },
+        {
+          "label": "Live Detection",
+          "page": "pages/3_Live.py",
+          "icon": "📹"
+        },
+        {
+          "label": "Dashboard",
+          "page": "pages/4_Dashboard.py",
+          "icon": "📊"
+        }
+      ]
+    },
+
+    "upload_card": {
+      "name": "Media Upload Card",
+      "type": "input",
+      "description": "Upload images and videos for phone detection.",
+      "properties": {
+        "multiple_files": false,
+        "image_formats": [
+          "jpg",
+          "jpeg",
+          "png",
+          "webp"
+        ],
+        "video_formats": [
+          "mp4",
+          "avi",
+          "mov",
+          "mkv"
+        ],
+        "max_upload_size_mb": 200
+      }
+    },
+
+    "confidence_slider": {
+      "name": "Detection Confidence Slider",
+      "type": "input",
+      "description": "Adjusts the minimum YOLO detection confidence.",
+      "properties": {
+        "minimum": 0.1,
+        "maximum": 1.0,
+        "default": 0.25,
+        "step": 0.05
+      }
+    },
+
+    "detection_result": {
+      "name": "Detection Result Viewer",
+      "type": "display",
+      "description": "Displays annotated media and detection results.",
+      "properties": {
+        "show_annotated_image": true,
+        "show_annotated_video": true,
+        "show_detection_count": true,
+        "show_confidence": true,
+        "show_download_button": true
+      }
+    },
+
+    "metric_card": {
+      "name": "Analytics Metric Card",
+      "type": "display",
+      "location": "src/ui.py",
+      "description": "Displays important detection statistics.",
+      "metrics": [
+        "Total Sessions",
+        "Total Detections",
+        "Average Confidence",
+        "Latest Detection"
+      ]
+    },
+
+    "detection_table": {
+      "name": "Detection History Table",
+      "type": "table",
+      "location": "pages/4_Dashboard.py",
+      "description": "Displays previous detection sessions.",
+      "columns": [
+        "ID",
+        "Date",
+        "Source Type",
+        "Source Name",
+        "Total Detections",
+        "Average Confidence"
+      ],
+      "sortable": true,
+      "searchable": true
+    },
+
+    "chart_panel": {
+      "name": "Analytics Chart Panel",
+      "type": "chart",
+      "location": "pages/4_Dashboard.py",
+      "description": "Visualizes detection statistics.",
+      "charts": [
+        "Detections Over Time",
+        "Detections By Source",
+        "Confidence Distribution"
+      ]
+    },
+
+    "export_panel": {
+      "name": "Report Export Panel",
+      "type": "action",
+      "location": "src/report.py",
+      "description": "Exports detection history and analytics.",
+      "supported_formats": [
+        "CSV",
+        "PDF"
+      ]
+    },
+
+    "status_badge": {
+      "name": "System Status Indicator",
+      "type": "display",
+      "location": "src/ui.py",
+      "description": "Displays model and processing status.",
+      "statuses": [
+        "Ready",
+        "Processing",
+        "Completed",
+        "Failed",
+        "Model Not Found"
+      ]
+    },
+
+    "app_footer": {
+      "name": "Application Footer",
+      "type": "layout",
+      "location": "src/ui.py",
+      "description": "Displays application copyright and version.",
+      "properties": {
+        "show_brand": true,
+        "show_version": true,
+        "show_copyright": true
+      }
+    }
+  },
+
+  "design_system": {
+    "typography": {
+      "font_family": "Inter, sans-serif",
+      "heading_weight": 700,
+      "body_weight": 400
+    },
+
+    "spacing": {
+      "small": "8px",
+      "medium": "16px",
+      "large": "24px"
+    },
+
+    "border_radius": {
+      "small": "6px",
+      "medium": "12px",
+      "large": "18px"
+    },
+
+    "components": {
+      "button_height": "42px",
+      "card_padding": "20px",
+      "input_height": "42px",
+      "sidebar_width": "260px"
+    },
+
+    "responsive": true,
+    "animations": true
+  }
+}

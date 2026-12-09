@@ -1,0 +1,201 @@
+
+{
+  "registry_name": "Phone Detection AI UI Component Registry",
+  "version": "1.0.0",
+  "description": "Central registry for reusable UI components used in the AI-Based Phone Detection System.",
+  "framework": "Streamlit",
+  "theme": {
+    "tokens_file": "theme/tokens.json",
+    "brand_file": "theme/brand.json",
+    "default_mode": "dark",
+    "supported_modes": [
+      "light",
+      "dark"
+    ]
+  },
+  "components": {
+    "app_header": {
+      "name": "App Header",
+      "description": "Displays application name, logo, tagline and navigation.",
+      "type": "layout",
+      "location": "src/ui.py",
+      "properties": {
+        "show_logo": true,
+        "show_title": true,
+        "show_tagline": true,
+        "show_navigation": true
+      }
+    },
+    "sidebar": {
+      "name": "Navigation Sidebar",
+      "description": "Provides navigation between application pages.",
+      "type": "navigation",
+      "location": "app.py",
+      "items": [
+        {
+          "label": "Home",
+          "page": "app.py",
+          "icon": "🏠"
+        },
+        {
+          "label": "Image Detection",
+          "page": "pages/1_Image.py",
+          "icon": "🖼️"
+        },
+        {
+          "label": "Video Detection",
+          "page": "pages/2_Video.py",
+          "icon": "🎥"
+        },
+        {
+          "label": "Live Detection",
+          "page": "pages/3_Live.py",
+          "icon": "📹"
+        },
+        {
+          "label": "Dashboard",
+          "page": "pages/4_Dashboard.py",
+          "icon": "📊"
+        }
+      ]
+    },
+    "upload_card": {
+      "name": "File Upload Card",
+      "description": "Allows users to upload images and videos for phone detection.",
+      "type": "input",
+      "location": "pages/",
+      "properties": {
+        "supported_image_formats": [
+          "jpg",
+          "jpeg",
+          "png",
+          "webp"
+        ],
+        "supported_video_formats": [
+          "mp4",
+          "avi",
+          "mov",
+          "mkv"
+        ],
+        "multiple_files": false
+      }
+    },
+    "confidence_slider": {
+      "name": "Confidence Slider",
+      "description": "Controls the minimum confidence threshold for YOLO detection.",
+      "type": "input",
+      "location": "src/detector.py",
+      "properties": {
+        "minimum": 0.1,
+        "maximum": 1.0,
+        "default": 0.25,
+        "step": 0.05
+      }
+    },
+    "detection_result": {
+      "name": "Detection Result",
+      "description": "Displays the annotated image or video after detection.",
+      "type": "display",
+      "location": "pages/",
+      "properties": {
+        "show_annotated_media": true,
+        "show_detection_count": true,
+        "show_confidence": true,
+        "show_download_button": true
+      }
+    },
+    "metric_card": {
+      "name": "Metric Card",
+      "description": "Displays important detection statistics.",
+      "type": "display",
+      "location": "src/ui.py",
+      "properties": {
+        "metrics": [
+          "Total Sessions",
+          "Total Detections",
+          "Average Confidence",
+          "Latest Detection"
+        ]
+      }
+    },
+    "detection_table": {
+      "name": "Detection History Table",
+      "description": "Displays previously recorded detection sessions.",
+      "type": "table",
+      "location": "pages/4_Dashboard.py",
+      "columns": [
+        "ID",
+        "Date",
+        "Source Type",
+        "Source Name",
+        "Total Detections",
+        "Average Confidence"
+      ],
+      "sortable": true
+    },
+    "chart_panel": {
+      "name": "Analytics Chart Panel",
+      "description": "Displays charts for detection history and analytics.",
+      "type": "chart",
+      "location": "pages/4_Dashboard.py",
+      "charts": [
+        "Detections Over Time",
+        "Detections By Source",
+        "Confidence Distribution"
+      ]
+    },
+    "export_panel": {
+      "name": "Report Export Panel",
+      "description": "Allows users to export detection history and reports.",
+      "type": "action",
+      "location": "src/report.py",
+      "supported_formats": [
+        "CSV",
+        "PDF"
+      ]
+    },
+    "status_badge": {
+      "name": "Status Badge",
+      "description": "Displays model and processing status.",
+      "type": "display",
+      "location": "src/ui.py",
+      "statuses": [
+        "Ready",
+        "Processing",
+        "Completed",
+        "Failed",
+        "Model Not Found"
+      ]
+    },
+    "app_footer": {
+      "name": "Application Footer",
+      "description": "Displays copyright and application information.",
+      "type": "layout",
+      "location": "src/ui.py",
+      "properties": {
+        "show_brand": true,
+        "show_version": true,
+        "show_copyright": true
+      }
+    }
+  },
+  "design_system": {
+    "border_radius": {
+      "small": "6px",
+      "medium": "12px",
+      "large": "18px"
+    },
+    "spacing": {
+      "small": "8px",
+      "medium": "16px",
+      "large": "24px"
+    },
+    "typography": {
+      "font_family": "Inter, sans-serif",
+      "heading_weight": 700,
+      "body_weight": 400
+    },
+    "animations": true,
+    "responsive": true
+  }
+}
