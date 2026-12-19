@@ -67,6 +67,7 @@ boxes between runs.
 
 ```
 app.py                     Home page
+command.txt                Launch commands (activate venv, run Streamlit)
 config.py                  Paths, states, thresholds, YAML persistence
 pages/
   1_Live_Monitoring.py     Webcam feed, per-student state, live metrics
@@ -138,6 +139,13 @@ The Settings page can verify the hash and load the model.
 ```bash
 source .venv/bin/activate
 streamlit run app.py
+```
+
+The same two commands are kept in [`command.txt`](command.txt), so you can
+launch with:
+
+```bash
+bash command.txt
 ```
 
 Streamlit prints a URL (usually <http://localhost:8501>). Open **Live
